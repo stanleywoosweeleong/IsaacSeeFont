@@ -14,6 +14,7 @@ The whole Chinese Union Version in the handwriting of Elder Isaac See (施明思
 - `text/cuvs-<number>.txt`: `book|chapter|verse|last verse|text`. `[ ]` marks words the translators added.
 - The wording follows the traditional 和合本 throughout, as in the copy Elder See wrote from (该撒, 撒玛利亚, 希利尼, 流便, 推罗, 玛代, 古列, 西乃, 利巴嫩, 不至, 儆醒, 姐姐). Checked against two complete 和合本 texts. His copying slips in John are corrected to it, set in his own handwriting. Punctuation, verse numbers and printed notes stay as in the base text.
 - The previous font and text file stay in the folder, for phones that still have the older page.
+- `src/pdf.js`, `pdf/<hand>-<number>.bin`: 整卷存成 PDF. The phone makes the file itself, across or down, in the chosen hand. The `.bin` holds the outlines and spacing of the same-numbered web font; make a new one whenever that font gets a new number, and keep the previous one.
 - `sw.js`: updates itself. No version to bump.
 
 **To correct the font or the text:** give the file a new number. The font number is `ver` in `src/data.json`; the text name is in `src/app.js`. Then build. Files with an old number are never fetched again by a phone that has them.

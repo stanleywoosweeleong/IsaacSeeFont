@@ -6,6 +6,7 @@ const L={app:"施明思手书圣经",size:"字体大小",share:"分享",close:"�
 penT:"施明思长老的手书",info:p=>`施明思长老（Elder Isaac See）用钢笔抄写了整卷约翰福音，于 2026 年 12 月 27 日写完。这本圣经的字都出自这份手稿：圣经用字 ${p.all.toLocaleString("en")} 个，其中 ${p.own} 个是他亲笔写的，约占经文 ${p.pct}%。其余的字用他的笔画和偏旁拼成。`,own:n=>`亲笔 ${n} 字`,
 markOn:"标出哪些字不是亲笔",markOff:"不再标出",kb:"红色：用他的笔画拼成的字",kf:n=>`蓝色：${n}所写`,k0:"黑色：亲笔写的字",all:"储存字体，离线阅读",allGo:(a,b)=>`正在下载 ${a} / ${b}`,allOk:"✓ 字体已存好，可离线阅读",srcT:"字的来源",kept:"已存",full:"全萤幕阅读",out:"退出全萤幕",tipL:"下一页",tipM:"点中间退出",tipR:"上一页",tipH:"点画面退出",
 next:"下一页",prev:"上一页",nextC:"下一章",prevC:"上一章",loadF:n=>`正在载入${n}的手书`,loadT:"正在载入经文",fail:"载入失败，请检查网络。",retry:"再试一次",none:"找不到。请试试更短的词。",hits:(n,m)=>n>m?`共 ${n} 节，先列出 ${m} 节`:`共 ${n} 节`,wa:"用 WhatsApp 分享",waT:"只传文字",rng:"选择多节",rngH:"先点第一节，再点最后一节。",rngAll:"全章",picN:n=>`（${n} 张）`,picW:"正在制作图片…",picX:n=>`超过 ${n} 张图片，请少选几节`,pic:n=>`传送${n}手书图片`,picHold:"长按图片，即可储存或传送。",picDl:n=>"下载图片"+(n?" "+n:""),picBy:n=>`${n}手书 · 手书圣经`,copyV:"复制经文",copyL:"复制连结",copied:"已复制",
+pdf:"整卷存成 PDF",pdfT:n=>`把${n}存成 PDF`,pdfMore:"换一卷书",paper:"纸张",ptT:"字的大小",ps:"小",pm:"中",pl:"大",penL:"书法家",pdfGo:"制作 PDF",pdfW:"正在制作…",pdfC:(a,b)=>`正在制作 ${a} / ${b}`,pdfN:(n,m)=>`✓ 做好了：${n} 页，${m} MB`,pdfSend:"传送 PDF",pdfDl:"下载 PDF",pdfOld:"手机系统太旧，做不了 PDF。请先更新手机系统。",
 inst:"把字体装进手机",shareT:"分享软件",scan:"用手机相机扫描，即可打开。",more:"更多软件：",ios:"iPhone：在 Safari 点「分享」，再点「加入主画面」，离线也能读。",msg:"施明思手书圣经：用施明思长老的手书读整本圣经，可竖排或横排。免费，可离线。",update:"新版本已备好，点这里更新。",cv:"和合本"};
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const KEY="isaac-see-bible.";const get=(k,d)=>{try{const v=localStorage.getItem(KEY+k);return v===null?d:JSON.parse(v)}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
@@ -176,6 +177,7 @@ function opts(){document.querySelector(".sz .g").style.fontFamily=`"m-${shown||S
 const dirs=opts;
 $("optBtn").onclick=()=>{opts();show("optDlg",$("optBtn"))};
 
+__PDF__
 /* book, chapter, search */
 const RIB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-5-6 5z"/></svg>';
 let list=[];
@@ -188,10 +190,12 @@ $("refBtn").onclick=()=>{test=S.at[0]>39?1:0;$("q").value="";books();show("refDl
 $("tests").onclick=e=>{const b=e.target.closest("[data-test]");if(b){test=+b.dataset.test;books()}};
 $("books").onclick=e=>{const b=e.target.closest("[data-b]");if(!b)return;pb=+b.dataset.b;if(CHAPS[pb-1]===1){shut();open_([pb,1,1]);return}$("refT").textContent=name(pb)+" · "+L.chap;$("books").hidden=$("tests").hidden=true;$("chaps").hidden=false;$("chaps").innerHTML=Array.from({length:CHAPS[pb-1]},(_,i)=>`<button type="button" class="b1" data-c="${i+1}" aria-pressed="${pb===S.at[0]&&i+1===S.at[1]}">${i+1}</button>`).join("");document.querySelector("#refDlg .card").scrollTop=0};
 $("chaps").onclick=e=>{const b=e.target.closest("[data-c]");if(b){shut();open_([pb,+b.dataset.c,1])}};
+/* people may type a modern name or spelling: the text has the older one */
+const ALT="撒马利亚>撒玛利亚|吕便>流便|泰尔>推罗|米底亚>玛代|大流士>大利乌|塞鲁士>古列|居鲁士>古列|幼发拉底>伯拉|西奈>西乃|黎巴嫩>利巴嫩|凯撒>该撒|希腊>希利尼|亚细亚>亚西亚|阿拉伯>亚拉伯|亚历山大>亚力山大|亚历山大>亚力山太|伊利莎白>以利沙伯|克里特>革哩底|塞浦路斯>居比路|美索不达米亚>米所波大米|意大利>义大利|低加坡里>低加波利|克劳第>革老丢|司提法那>司提反|宙斯>丢斯|百妮基>百尼基|底格里斯>希底结|利比亚>吕彼亚|西班牙>士班雅|马耳他>米利大|伊壁鸠鲁>以彼古罗|衣索匹亚>埃提阿伯|亚得里亚>亚底亚|奥古斯都>亚古士督|甘大基>干大基|杜达>丢大|腓尼基>非尼基|菲尼基>非尼基|德提>德丢|友阿蝶>友阿爹|尼西谋>尼西母|坡里>波里|坡里>波立|毗列色>毗尼色|大马士革>大马色|尼哥德慕>尼哥底母|警醒>儆醒|不致>不至|重新>从新|盾牌>藤牌|姊>姐|藉着>借着|著>着|甚么>什么|上帝>神".split("|").map(x=>x.split(">")),alt=w=>{for(const [a,b] of ALT)for(const x of [...w])if(x.includes(a)&&!x.includes(b))w.push(x.split(a).join(b));return [...new Set(w)]};
 const T2S=__T2S__,simp=s=>[...s].map(c=>T2S[c]||c).join("");
 function parse(q){const m=/^(.*?)[\s第]*(\d+)\s*(?:[章篇:：.\s]\s*(\d+)?)?\s*[节节]?$/.exec(q.trim());if(!m||!m[1].trim())return null;const k=m[1].toLowerCase().replace(/[\s.]/g,"");let b=0;for(const l of["zh","tc"]){const a=NAMES[l].map(x=>x.toLowerCase().replace(/\s/g,""));let i=a.indexOf(k);if(i<0&&k.length>1)i=a.findIndex(x=>x.startsWith(k));if(i>=0){b=i+1;break}}return b&&okAt([b,+m[2],1])?[b,+m[2],+(m[3]||1)]:null}
 $("find").onsubmit=e=>{e.preventDefault();const q=$("q").value.trim();if(!q||!B)return;const r=parse(q);if(r){const x=B[r[0]-1][r[1]-1].find(y=>y[0]<=r[2]&&y[1]>=r[2]);shut();open_([r[0],r[1],x?x[0]:1]);return}
- const w=[...new Set([q,simp(q)])],o=[];let n=0;B.forEach((b,i)=>b.forEach((c,j)=>c.forEach(([v,,t])=>{const p=t.replace(/[\[\]]/g,""),k=w.find(z=>p.includes(z));if(k){n++;if(o.length<100){const a=p.indexOf(k);o.push(`<button type="button" class="hit" data-r="${i+1}-${j+1}-${v}"><b>${esc(ref(i+1,j+1,v))}</b> ${esc(p.slice(0,a))}<mark>${esc(k)}</mark>${esc(p.slice(a+k.length))}</button>`)}}})));
+ const w=alt([q,simp(q)]),o=[];let n=0;B.forEach((b,i)=>b.forEach((c,j)=>c.forEach(([v,,t])=>{const p=t.replace(/[\[\]]/g,""),k=w.find(z=>p.includes(z));if(k){n++;if(o.length<100){const a=p.indexOf(k);o.push(`<button type="button" class="hit" data-r="${i+1}-${j+1}-${v}"><b>${esc(ref(i+1,j+1,v))}</b> ${esc(p.slice(0,a))}<mark>${esc(k)}</mark>${esc(p.slice(a+k.length))}</button>`)}}})));
  $("tests").hidden=$("books").hidden=$("bms").hidden=$("chaps").hidden=true;$("hits").hidden=false;$("hits").innerHTML=n?`<p><b>${L.hits(n,o.length)}</b></p>`+o.join(""):`<p><b>${L.none}</b></p>`;$("q").blur()};
 $("hits").onclick=e=>{const b=e.target.closest("[data-r]");if(b){shut();open_(b.dataset.r.split("-").map(Number))}};
 
