@@ -1,7 +1,7 @@
 "use strict";
 {
 const URL_="https://stanleywoosweeleong.github.io/IsaacSeeFont/",LIVE=/github\.io$/.test(location.hostname);
-const PENS=__PENS__,NAMES=__NAMES__,CHAPS=__CHAPS__,TEXT="text/cuvs-3.txt",LINES=__LINES__;
+const PENS=__PENS__,NAMES=__NAMES__,CHAPS=__CHAPS__,TEXT="text/cuvs-4.txt",LINES=__LINES__;
 const L={app:"施明思手书圣经",size:"字体大小",share:"分享",close:"关闭",opt:"阅读设定",look:"底色",day:"日间",ngt:"夜间",bm:"书签",bmAdd:"加入书签",bmDel:"移除书签",bmNone:"还没有书签。点经文里的一节，再点「加入书签」。",dir:"排版",v:"竖排",h:"横排",find:"查找",findHint:"输入字词，或章节如「约翰福音 3:16」。",ot:"旧约",nt:"新约",book:"选择书卷",chap:"选择章",
 penT:"施明思长老的手书",info:p=>`施明思长老（Elder Isaac See）用钢笔抄写了整卷约翰福音，于 2026 年 12 月 27 日写完。这本圣经的字都出自这份手稿：圣经用字 ${p.all.toLocaleString("en")} 个，其中 ${p.own} 个是他亲笔写的，约占经文 ${p.pct}%。其余的字用他的笔画和偏旁拼成。`,own:n=>`亲笔 ${n} 字`,
 markOn:"标出哪些字不是亲笔",markOff:"不再标出",kb:"红色：用他的笔画拼成的字",kf:n=>`蓝色：${n}所写`,k0:"黑色：亲笔写的字",all:"储存字体，离线阅读",allGo:(a,b)=>`正在下载 ${a} / ${b}`,allOk:"✓ 字体已存好，可离线阅读",srcT:"字的来源",kept:"已存",full:"全萤幕阅读",out:"退出全萤幕",tipL:"‹ 下一页",tipM:"点中间退出",tipR:"上一页 ›",tipH:"点画面退出",
