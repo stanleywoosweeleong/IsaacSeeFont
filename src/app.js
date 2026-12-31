@@ -4,7 +4,7 @@ const URL_="https://stanleywoosweeleong.github.io/IsaacSeeFont/",LIVE=/github\.i
 const PENS=__PENS__,NAMES=__NAMES__,CHAPS=__CHAPS__,TEXT="text/cuvs-5.txt",LINES=__LINES__;
 const L={app:"施明思手书圣经",size:"字体大小",share:"分享",close:"关闭",opt:"阅读设定",look:"底色",day:"日间",ngt:"夜间",bm:"书签",bmAdd:"加入书签",bmDel:"移除书签",bmNone:"还没有书签。点经文里的一节，再点「加入书签」。",dir:"排版",v:"竖排",h:"横排",find:"查找",findHint:"输入字词，或章节如「约翰福音 3:16」。",ot:"旧约",nt:"新约",book:"选择书卷",chap:"选择章",
 penT:"施明思长老的手书",info:p=>`施明思长老（Elder Isaac See）用钢笔抄写了整卷约翰福音，于 2026 年 12 月 27 日写完。这本圣经的字都出自这份手稿：圣经用字 ${p.all.toLocaleString("en")} 个，其中 ${p.own} 个是他亲笔写的，约占经文 ${p.pct}%。其余的字用他的笔画和偏旁拼成。`,own:n=>`亲笔 ${n} 字`,
-markOn:"标出哪些字不是亲笔",markOff:"不再标出",kb:"红色：用他的笔画拼成的字",kf:n=>`蓝色：${n}所写`,k0:"黑色：亲笔写的字",all:"储存字体，离线阅读",allGo:(a,b)=>`正在下载 ${a} / ${b}`,allOk:"✓ 字体已存好，可离线阅读",srcT:"字的来源",kept:"已存",full:"全萤幕阅读",out:"退出全萤幕",tipL:"‹ 下一页",tipM:"点中间退出",tipR:"上一页 ›",tipH:"点画面退出",
+markOn:"标出哪些字不是亲笔",markOff:"不再标出",kb:"红色：用他的笔画拼成的字",kf:n=>`蓝色：${n}所写`,k0:"黑色：亲笔写的字",all:"储存字体，离线阅读",allGo:(a,b)=>`正在下载 ${a} / ${b}`,allOk:"✓ 字体已存好，可离线阅读",srcT:"字的来源",kept:"已存",full:"全萤幕阅读",out:"退出全萤幕",tipL:"下一页",tipM:"点中间退出",tipR:"上一页",tipH:"点画面退出",
 next:"下一页",prev:"上一页",nextC:"下一章",prevC:"上一章",loadF:n=>`正在载入${n}的手书`,loadT:"正在载入经文",fail:"载入失败，请检查网络。",retry:"再试一次",none:"找不到。请试试更短的词。",hits:(n,m)=>n>m?`共 ${n} 节，先列出 ${m} 节`:`共 ${n} 节`,wa:"用 WhatsApp 分享",waT:"只传文字",rng:"选择多节",rngH:"先点第一节，再点最后一节。",rngAll:"全章",picN:n=>`（${n} 张）`,picW:"正在制作图片…",picX:n=>`超过 ${n} 张图片，请少选几节`,pic:n=>`传送${n}手书图片`,picHold:"长按图片，即可储存或传送。",picDl:n=>"下载图片"+(n?" "+n:""),picBy:n=>`${n}手书 · 手书圣经`,copyV:"复制经文",copyL:"复制连结",copied:"已复制",
 inst:"把字体装进手机",shareT:"分享软件",scan:"用手机相机扫描，即可打开。",more:"更多软件：",ios:"iPhone：在 Safari 点「分享」，再点「加入主画面」，离线也能读。",msg:"施明思手书圣经：用施明思长老的手书读整本圣经，可竖排或横排。免费，可离线。",update:"新版本已备好，点这里更新。",cv:"和合本"};
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -64,11 +64,13 @@ function pageOf(v){const x=$("Vt").querySelector(`[data-v="${v}"]`);if(!x)return
 function firstV(){if(S.dir==="v"){let v=1;for(const x of $("Vt").querySelectorAll(".v"))if(pageOf(+x.dataset.v)<=page)v=+x.dataset.v;else break;const f=[...$("Vt").querySelectorAll(".v")].find(x=>pageOf(+x.dataset.v)===page);return f?+f.dataset.v:v}
  const y=$("head").offsetHeight+10;for(const x of $("H").querySelectorAll(".v"))if(x.getBoundingClientRect().bottom>y)return+x.dataset.v;return 1}
 function go(p,quiet){page=p;const t=$("Vt");if(quiet)t.classList.add("drag");t.style.transform=`translateX(${p*step}px)`;if(quiet){t.offsetWidth;t.classList.remove("drag")}else{S.at[2]=firstV();put("at",S.at)}labels()}
+/* a drawn arrow: as tall as the words and level with them */
+function arr(id,t){const b=$(id),w=`<span>${t}</span>`,i=`<svg class="ar" viewBox="0 0 12 20" aria-hidden="true"><path d="${id==="pL"?"M9.500 2.500 2.500 10l7 7.500":"M2.500 2.500 9.500 10l-7 7.500"}"/></svg>`;b.innerHTML=id==="pL"?i+w:w+i}
 function labels(){
  const[b,c]=S.at,first=b===1&&c===1,last=b===66&&c===CHAPS[65];
  $("refBtn").textContent=ref(b,c);$("penBtn").textContent=PENS[S.pen].zh;
- if(S.dir==="v"){const e=page>=pages-1,s=page<=0;$("pL").textContent="‹ "+(e?L.nextC:L.next);$("pR").textContent=(s?L.prevC:L.prev)+" ›";$("pL").disabled=e&&last;$("pR").disabled=s&&first;$("pN").textContent=page+1+" / "+pages}
- else{$("pL").textContent="‹ "+L.prevC;$("pR").textContent=L.nextC+" ›";$("pL").disabled=first;$("pR").disabled=last;$("pN").textContent=c+" / "+CHAPS[b-1]}
+ if(S.dir==="v"){const e=page>=pages-1,s=page<=0;arr("pL",e?L.nextC:L.next);arr("pR",s?L.prevC:L.prev);$("pL").disabled=e&&last;$("pR").disabled=s&&first;$("pN").textContent=page+1+" / "+pages}
+ else{arr("pL",L.prevC);arr("pR",L.nextC);$("pL").disabled=first;$("pR").disabled=last;$("pN").textContent=c+" / "+CHAPS[b-1]}
  $("pL").className=S.dir==="v"?"main":"";$("pR").className=S.dir==="v"?"":"main"}
 function chapter(d,end){let[b,c]=S.at;c+=d;if(c<1){if(b===1)return;b--;c=CHAPS[b-1]}else if(c>CHAPS[b-1]){if(b===66)return;b++;c=1}open_([b,c,1],end)}
 function open_(a,end){S.at=a;put("at",a);if(!end)try{history.replaceState(null,"","#"+a[0]+"-"+a[1]+(a[2]>1?"-"+a[2]:""))}catch(e){}draw(end)}

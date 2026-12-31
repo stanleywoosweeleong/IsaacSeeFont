@@ -48,7 +48,7 @@ main{flex:1;display:flex;flex-direction:column;width:100%}main>*{width:100%}#V{p
 #out{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:30;min-height:58px;padding:0 26px;border:0;border-radius:12px;background:var(--deep);color:#FBF6EA;font-weight:700;font-size:1.15rem;white-space:nowrap;box-shadow:0 4px 18px rgba(28,21,17,.4)}
 /* on entering: one line, each word on the side where the tap works; it lets taps through */
 #tip{position:fixed;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:29;max-width:520px;margin:0 auto;display:flex;justify-content:space-between;padding:12px 16px;border-radius:11px;background:var(--deep);color:#FBF6EA;font-weight:700;font-size:min(17px,4.3vw);white-space:nowrap;pointer-events:none}
-#tip.one{justify-content:center}#tip.one span:not(.mid){display:none}
+#tip span{display:flex;align-items:center;gap:.5em}#tip.one{justify-content:center}#tip.one span:not(.mid){display:none}
 /* the iPhone leaves this one mark at the side of the column: here it is centred either way */
 @font-face{font-family:mark;src:url(data:font/woff2;base64,__MARK__) format("woff2");unicode-range:U+FF1B}
 /* horizontal */
@@ -58,6 +58,7 @@ main{flex:1;display:flex;flex-direction:column;width:100%}main>*{width:100%}#V{p
 #H .v{border-radius:4px}
 .pager{position:sticky;bottom:0;z-index:15;background:var(--bg);border-top:1.5px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px));font-size:17px;font-weight:700}
 .pager button{height:50px;font-size:min(17px,4.3vw);padding:0 6px;border:2px solid var(--deep);border-radius:9px;background:var(--page);font-weight:700;line-height:1.1}
+.pager button{display:flex;align-items:center;justify-content:center;gap:.5em}.pager button span{min-width:0}.ar{position:relative;top:-.055em;height:1.12em;width:auto;flex:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .pager button.main{background:var(--deep);color:#FBF6EA}
 .pager button:disabled{opacity:.3}
 .pager span{min-width:4.2em;text-align:center}
@@ -129,7 +130,7 @@ details p{margin-top:8px}
 <div class="sheet" id="shareDlg" role="dialog" aria-modal="true" aria-labelledby="shaT" hidden><div class="card" style="text-align:center"><button type="button" class="x" data-x data-l="close">×</button><h2 id="shaT" data-t="shareT"></h2><div class="qr">__QR__</div><p data-t="scan"></p>
  <p><span data-t="more"></span> <a class="wb" href="https://woobrothers.my/">Woo Brothers · woobrothers.my</a></p><p class="url" id="url"></p>
  <a class="go wa" id="shWa" target="_blank" rel="noopener" href="https://wa.me/" data-t="wa"></a><button type="button" class="go alt" id="shCp" data-t="copyL"></button><p data-t="ios"></p></div></div>
-<button type="button" id="out" data-t="out" hidden></button><div id="tip" role="status" hidden><span data-t="tipL"></span><span class="mid" data-t="tipM"></span><span data-t="tipR"></span></div>
+<button type="button" id="out" data-t="out" hidden></button><div id="tip" role="status" hidden><span><svg class="ar" viewBox="0 0 12 20" aria-hidden="true"><path d="M9.500 2.500 2.500 10l7 7.500"/></svg><b data-t="tipL"></b></span><span class="mid" data-t="tipM"></span><span><b data-t="tipR"></b><svg class="ar" viewBox="0 0 12 20" aria-hidden="true"><path d="M2.500 2.500 9.500 10l-7 7.500"/></svg></span></div>
 <div class="toast" id="note" role="status" style="background:#231A15;text-align:center" hidden></div>
 <button type="button" class="toast" id="toast" data-t="update" hidden></button>
 <script>
