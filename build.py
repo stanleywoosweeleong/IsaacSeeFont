@@ -6,7 +6,7 @@ r=Path(__file__).parent;j=lambda n:json.loads((r/"src"/n).read_text(encoding="ut
 U="https://stanleywoosweeleong.github.io/IsaacSeeFont/";d=j("data.json");dump=lambda o:json.dumps(o,ensure_ascii=False,separators=(",",":"))
 for k,p in d["pens"].items():p["size"]=os.path.getsize(r/f"fonts/{k}-{p['ver']}.woff2")
 js=t("app.js")
-for a,b in {"__PENS__":d["pens"],"__NAMES__":d["names"],"__CHAPS__":d["chaps"],"__T2S__":d["t2s"],"__CRED__":d["cred"],"__LINES__":d["lines"],"__TSIZE__":os.path.getsize(r/"text/cuvs-4.txt")}.items():
+for a,b in {"__PENS__":d["pens"],"__NAMES__":d["names"],"__CHAPS__":d["chaps"],"__T2S__":d["t2s"],"__CRED__":d["cred"],"__LINES__":d["lines"],"__TSIZE__":os.path.getsize(r/"text/cuvs-5.txt")}.items():
     assert js.count(a)==1,a
     js=js.replace(a,dump(b))
 h=t("template.html")
