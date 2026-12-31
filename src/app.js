@@ -10,7 +10,7 @@ inst:"把字体装进手机",shareT:"分享软件",scan:"用手机相机扫描�
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const KEY="isaac-see-bible.";const get=(k,d)=>{try{const v=localStorage.getItem(KEY+k);return v===null?d:JSON.parse(v)}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
 const SIZES=[24,30,37,46];
-const S={pen:get("pen","isaac"),dir:get("dir","v"),size:get("size",1),at:get("at",[43,1,1]),mark:get("mark",false),night:get("night",false),bms:get("bms",[])};
+const S={pen:get("pen","isaac"),dir:get("dir","h"),size:get("size",1),at:get("at",[43,1,1]),mark:get("mark",false),night:get("night",false),bms:get("bms",[])};
 if(!PENS[S.pen])S.pen="isaac";if(!SIZES[S.size])S.size=1;
 if(!Array.isArray(S.bms))S.bms=[];
 let shown=null,B=null,page=0,pages=1,step=1,ready=false,test=0,pb=0;

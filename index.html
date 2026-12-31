@@ -58,7 +58,7 @@ main{flex:1;display:flex;flex-direction:column;width:100%}main>*{width:100%}#V{p
 #tip{position:fixed;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:29;max-width:520px;margin:0 auto;display:flex;justify-content:space-between;padding:12px 16px;border-radius:11px;background:var(--deep);color:#FBF6EA;font-weight:700;font-size:min(17px,4.3vw);white-space:nowrap;pointer-events:none}
 #tip.one{justify-content:center}#tip.one span:not(.mid){display:none}
 /* the iPhone leaves this one mark at the side of the column: here it is centred either way */
-@font-face{font-family:mark;src:url(data:font/woff2;base64,d09GMgABAAAAAAGwAA0AAAAAA2gAAAFiAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHCoGYAA0CoFsgUoBNgIkAwYLBgAEIAUGByAXJBgIG1kCQB6D426LNpT1PwwGrJtKPx7636/dmXmrSdsukqxBJHkULQGvmUTJpAR7OuT//++v7vt3QCe0mSRkN6hNghZsVjPa5j0dpfzTF223/ze0Bz49LSCIIEuioBZEkB1E7sfPbyc7+PWGLSmlSYjPjxUY27EnL1KXj0RPtY9nGg06AKiiYw2T4fExoEtr/c+BWvsGAgDbAonCQgksNNtomqAL7v2BAJCgIXEJ3ALQADkJjO++KbcvYcZxsqPyOCjsLmDbtxQwmAmd0X6jODHvqnfJbK3lrlrkENfpG6XDx1hjn6X8mH0vvKY/Tb2Xo82NgFHvad6b2ZQbdfvXSFCGiBQD+s8+wvyKOCaYS18cDCiRPbsT8PoVRiabxdeFQgACwf+dmoo48M0ppOG36GpP0+41chGjVAQrAEqC4Kt8h4uRT0IUTXwiSJcokJLQV9bEBOLvT0CtTR3FLxAAIItueQBT) format("woff2");unicode-range:U+FF1B}
+@font-face{font-family:mark;src:url(data:font/woff2;base64,d09GMgABAAAAAAGwAA0AAAAAA2gAAAFgAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHCoGYAA0CoFsgUoBNgIkAwYLBgAEIAUGByAXJBgIG1kCQJ4D7moaaRE2oRadGOTyvw1y8eD/2O9uw5M2T9bEk1gSjd7wmkmUTErwT4fK+/n7+ee+s8imstEafLi2UbZV/9RM+0Ih8uhT9QeUaLHc0P5/elpAEEGWREEtiCA7iNyPn99OdvDrDVtSSpMQnx8rMGDGnNw/PLoienx4f6LRBW0AVNGxwmS4dQxomiq0EaiOLwQApgUShVElMKrLNLp0CZo2934LAAm6kDgCzgDoAuRgoH24cn8NA8fZgcrjJH64gL3vFDAYhA603ynOzIfqQzKsNXaoFjnFdfpcYvE5lptnKT+HH/F3v0yVt7abgFHvyT/CptyoO75FgjJEpBjQ87RKmD/bjg5z9snBgBLZw5mA168wMtksvi4UAhAI/uI7JQ78cgpp+Ll2Fadpn5NcRTMjlQJKguCrfIerkU9CFE18IEhHKJCS0KOsiUGI338B1TFkM/4RACCLbrkAQwAA) format("woff2");unicode-range:U+FF1B}
 /* horizontal */
 #H{max-width:860px;margin:0 auto;padding:18px 18px 24px}
 #H h2{text-align:center;font-size:1.25em;margin-bottom:.4em}
@@ -153,7 +153,7 @@ inst:"把字体装进手机",shareT:"分享软件",scan:"用手机相机扫描�
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const KEY="isaac-see-bible.";const get=(k,d)=>{try{const v=localStorage.getItem(KEY+k);return v===null?d:JSON.parse(v)}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
 const SIZES=[24,30,37,46];
-const S={pen:get("pen","isaac"),dir:get("dir","v"),size:get("size",1),at:get("at",[43,1,1]),mark:get("mark",false),night:get("night",false),bms:get("bms",[])};
+const S={pen:get("pen","isaac"),dir:get("dir","h"),size:get("size",1),at:get("at",[43,1,1]),mark:get("mark",false),night:get("night",false),bms:get("bms",[])};
 if(!PENS[S.pen])S.pen="isaac";if(!SIZES[S.size])S.size=1;
 if(!Array.isArray(S.bms))S.bms=[];
 let shown=null,B=null,page=0,pages=1,step=1,ready=false,test=0,pb=0;
