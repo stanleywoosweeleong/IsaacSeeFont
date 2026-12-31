@@ -8,7 +8,7 @@ from fontTools.ttLib import TTFont
 from fontTools import subset
 r=Path(__file__).parent;top=r.parent;U="https://stanleywoosweeleong.github.io/IsaacSeeFont/install/"
 F={"isaac":"IsaacSee"}
-MV={"isaac":2}   # number in more/<key>-<n>.woff2: raise it when that font changes
+MV={"isaac":3}   # number in more/<key>-<n>.woff2: raise it when that font changes
 TPL='''<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>

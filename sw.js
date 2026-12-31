@@ -1,7 +1,7 @@
 /* Isaac See Bible: self-updating service worker. No version number to bump.
    The page opens from the cache, then sends "check": the shell is fetched again and,
    if index.html differs, every open window is told "updated".
-   Fonts and Bible text have a number in their names (isaac-1.woff2, cuvs-2.txt). They are kept
+   Fonts and Bible text have a number in their names (isaac-1.woff2, cuvs-3.txt). They are kept
    in a cache of their own and never fetched twice; give a corrected file a new number. */
 "use strict";
 const PRE="isaac-see-bible-",SHELL=PRE+"shell",FILES=PRE+"files",INDEX="./index.html",SCOPE=new URL("./",location.href).pathname;
