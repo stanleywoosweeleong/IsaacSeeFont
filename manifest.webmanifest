@@ -1,0 +1,13 @@
+{
+  "id": "/IsaacSeeFont/",
+  "name": "施明思手书圣经",
+  "short_name": "手书圣经",
+  "description": "用施明思长老的手书读圣经，可离线。",
+  "lang": "zh-Hans", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "any",
+  "background_color": "#F7F1E3", "theme_color": "#231A15",
+  "icons": [
+    {"src": "icons/isaac-see-bible-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/isaac-see-bible-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/isaac-see-bible-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

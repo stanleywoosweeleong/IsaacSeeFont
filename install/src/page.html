@@ -1,0 +1,134 @@
+<style>
+:root{--bg:#F7F1E3;--page:#FBF6EA;--ink:#1C1511;--red:#9A2A1E;--deep:#231A15;--line:#D8C8AC;--ok:#0F7A3D;--k:1;color-scheme:light}
+*{box-sizing:border-box;min-width:0}html{font-size:calc(18px*var(--k));-webkit-text-size-adjust:100%;background:var(--bg);touch-action:manipulation;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer;-webkit-appearance:none;appearance:none}[hidden]{display:none!important}h1,h2,p,ol{margin:0;padding:0}
+:focus-visible{outline:3px solid #1F5FA8;outline-offset:2px}
+.head{position:sticky;top:0;z-index:9;background:var(--deep);color:#FBF6EA;padding-top:env(safe-area-inset-top,0px)}
+.bar{display:grid;grid-template-columns:auto minmax(0,1fr) 48px 48px;gap:8px;align-items:center;max-width:760px;margin:auto;padding:8px 12px}
+.bar img{width:40px;height:40px;border-radius:9px;display:block}.bar h1{font-size:20px;white-space:nowrap}
+.bar button{height:48px;border:1.5px solid rgba(251,246,234,.5);border-radius:9px;background:none;color:#FBF6EA;font:700 19px/1 system-ui;display:grid;place-items:center;padding:0}
+main{max-width:760px;margin:auto;padding:16px 14px calc(40px + env(safe-area-inset-bottom,0px));display:grid;gap:22px}
+section{display:grid;gap:12px}h2{font-size:1.22rem;color:var(--red);line-height:1.3}
+.g{display:grid;gap:8px}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.b{min-height:50px;border:2px solid var(--line);border-radius:10px;background:#fff;font-weight:700;padding:6px}.b[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.pen{padding:8px 4px 10px;display:grid;justify-items:center;line-height:1.3}.pen svg{width:72%;max-width:104px;aspect-ratio:1}
+.hero{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 14px;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px}.hero svg{width:96px;aspect-ratio:1}.hero b{font-size:1.2rem}
+.go{display:grid;place-items:center;text-align:center;min-height:58px;width:100%;border:2px solid var(--red);border-radius:11px;background:var(--red);color:#fff;font-weight:700;font-size:1.08rem;line-height:1.3;padding:9px 12px;text-decoration:none}
+.go.alt{background:#fff;color:var(--ink)}.go.gr{background:var(--ok);border-color:var(--ok)}
+.note{border-left:5px solid var(--red);background:#fff;padding:11px 13px;border-radius:0 9px 9px 0}
+ol{list-style:none;display:grid;gap:12px}li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:13px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px}
+li svg{width:112px;height:auto;display:block}li b{display:block;font-size:1.06rem;line-height:1.4}li p{margin-top:4px}
+@media(max-width:350px){li{grid-template-columns:84px minmax(0,1fr)}li svg{width:84px}}
+textarea{width:100%;min-height:104px;border:2px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px;resize:vertical;font-size:1.1rem}
+#pv{width:100%;display:block;border-radius:8px;border:1.5px solid var(--line)}
+details{border-top:2px solid var(--line);padding-top:12px}summary{font-weight:700;font-size:1.08rem;cursor:pointer;min-height:44px;display:list-item;line-height:44px}details>div{display:grid;gap:12px;padding-top:6px}
+.wb-row{font-size:1rem}.wb-link{font-weight:700;color:var(--red);white-space:nowrap}
+.sheet{position:fixed;inset:0;z-index:30;background:rgba(20,14,10,.6);display:grid;place-items:center;overflow:auto;padding:14px}
+.sheet-card{position:relative;background:var(--page);border-radius:18px;padding:22px 18px;width:min(420px,100%);display:grid;justify-items:center;gap:12px;text-align:center}
+.sheet-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#EADFC8;font-size:1.5rem;line-height:1}
+.qr-box{background:#fff;padding:12px;border-radius:16px;width:min(232px,60vw);box-shadow:0 0 0 1px var(--line)}.qr-box svg{display:block;width:100%;height:auto}
+.share-url{width:100%;font:600 .9rem/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;word-break:break-all;-webkit-user-select:all;user-select:all}
+.share-actions{display:grid;gap:10px;width:100%}.btn-wa,.btn-sec{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:14px;font-weight:700;font-size:1.05rem;text-decoration:none}.btn-wa{background:#25D366;color:#073B1C}.btn-sec{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.share-status{font-weight:700;color:var(--ok)}.share-status.err{color:#9A1B10}.share-status:empty{display:none}
+.bad{color:#9A1B10;font-weight:700}.good{color:var(--ok);font-weight:700}
+</style>
+<div class="head"><div class="bar"><img src="icons/isaac-see-font-icon-192.png" alt=""><h1>施明思手书字体</h1><button type="button" id="aa" aria-label="字体大小">Aa</button><button type="button" id="shareBtn" aria-label="分享软件" aria-haspopup="dialog"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg></button></div></div>
+<main>
+<div class="g g3" role="group" aria-label="你用什么"><button type="button" class="b" data-os="ios">iPhone<br>iPad</button><button type="button" class="b" data-os="and">Android</button><button type="button" class="b" data-os="pc">电脑</button></div>
+<section class="hero" id="pens" aria-label="施明思长老的手书"></section>
+
+<section data-for="ios"><h2>装进 iPhone 或 iPad</h2>
+ <div id="saf" class="note" hidden><p><b>请用 Safari 打开这一页。</b>其他浏览器不能安装字体。</p><button type="button" class="go alt" id="cp" style="margin-top:10px">复制网址，到 Safari 贴上</button></div>
+ <a class="go" id="dlI"></a>
+ <ol>
+ <li><svg viewBox="0 0 112 96"><rect x="1.500" y="1.500" width="109" height="93" rx="10" fill="#F7F1E3" stroke="#1C1511" stroke-width="3"/><rect x="14" y="18" width="84" height="60" rx="9" fill="#fff" stroke="#D8C8AC" stroke-width="2"/><path d="M26 32h60M26 41h42" stroke="#1C1511" stroke-width="4" stroke-linecap="round"/><path d="M14 53h84M56 53v25" stroke="#D8C8AC" stroke-width="2"/><rect x="59" y="56" width="36" height="19" rx="5" fill="#9A2A1E"/><text x="77" y="71" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">允许</text></svg><div><b>1. 点上面的红色按钮，再点「允许」</b><p>如果只是下载了档案：打开「档案」，进入「下载项目」，点一下那个档案。</p></div></li>
+ <li><svg viewBox="0 0 112 96"><rect x="1.500" y="1.500" width="109" height="93" rx="10" fill="#F7F1E3" stroke="#1C1511" stroke-width="3"/><text x="13" y="21" font-size="13" font-weight="700" fill="#1C1511">设定</text><rect x="9" y="28" width="94" height="24" rx="6" fill="#9A2A1E"/><text x="16" y="44" font-size="11.500" font-weight="700" fill="#fff">已下载描述档</text><path d="M94 36l4 4-4 4" stroke="#fff" stroke-width="2.500" fill="none"/><rect x="9" y="58" width="94" height="29" rx="6" fill="#fff"/><path d="M17 67h40M17 78h54" stroke="#D8C8AC" stroke-width="4" stroke-linecap="round"/></svg><div><b>2. 打开「设定」，点「已下载描述档」</b><p>繁體：已下載描述檔<br>English: Profile Downloaded</p><p>找不到？进入「一般」，再点「VPN与装置管理」。</p></div></li>
+ <li><svg viewBox="0 0 112 96"><rect x="1.500" y="1.500" width="109" height="93" rx="10" fill="#F7F1E3" stroke="#1C1511" stroke-width="3"/><path d="M13 19h24" stroke="#1C1511" stroke-width="4" stroke-linecap="round"/><rect x="66" y="9" width="37" height="21" rx="6" fill="#9A2A1E"/><text x="84.500" y="24" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">安装</text><rect x="11" y="39" width="90" height="46" rx="7" fill="#fff"/><rect x="18" y="46" width="22" height="22" rx="5" fill="#231A15"/><path d="M29 50v9M25 56l4 4 4-4M24 64h10" stroke="#fff" stroke-width="2.500" fill="none"/><path d="M48 52h44M48 62h30M18 77h50" stroke="#1C1511" stroke-width="3.500" stroke-linecap="round"/></svg><div><b>3. 点右上角「安装」</b><p>输入手机密码，再点「安装」。会看到「尚未签署」，这是正常的：里面只有一套字体。</p></div></li>
+ <li><svg viewBox="0 0 112 96"><rect x="1.500" y="1.500" width="109" height="93" rx="10" fill="#fff" stroke="#1C1511" stroke-width="3"/><text x="14" y="24" font-size="13" font-weight="700" fill="#1C1511">字体</text><rect x="9" y="32" width="94" height="26" rx="6" fill="#F3DDAE"/><text id="inList" x="15" y="49" font-size="12" font-weight="700" fill="#1C1511"></text><path d="M91 45l3 4 6-8" stroke="#9A2A1E" stroke-width="3" fill="none"/><path d="M15 70h50M15 82h38" stroke="#D8C8AC" stroke-width="4" stroke-linecap="round"/></svg><div><b>4. 在 Pages、Keynote 或 Word 选这套字体</b><p>名称是「<span class="nm"></span>」。看不到的话，把那个软件关掉再打开。</p></div></li>
+ </ol>
+ <p class="note">装好后，可以选字体的软件都能用。iPhone 不让任何人更换手机介面和 WhatsApp 的字体。要在 WhatsApp 用这种字，请看下面的「写字成图」。</p>
+ <details><summary>安装你自己的字体档</summary><div><p>选一个 .ttf 或 .otf 档，这里会做成 iPhone 能安装的档案，然后照上面第 1 步至第 4 步做。档案不会离开你的手机。</p><button type="button" class="go alt" id="own">选字体档</button><input type="file" id="ownF" accept=".ttf,.otf,font/ttf,font/otf,application/octet-stream" hidden><p id="ownM" role="status"></p><a class="go" id="ownD" hidden></a></div></details>
+ <details><summary>怎样移除字体</summary><div><p>打开「设定」，进入「一般」，再点「VPN与装置管理」。点字体的名称，然后点「移除描述档」。</p></div></details>
+</section>
+
+<section data-for="and"><h2>用在 Android 手机</h2>
+ <p class="note"><b>Android 不让软件为整部手机安装字体。</b>你可以把字体档加进能汇入字体的软件，或者直接用下面的「写字成图」。</p>
+ <a class="go" id="dlA" download></a>
+ <ol>
+ <li><svg viewBox="0 0 112 96"><rect x="1.500" y="1.500" width="109" height="93" rx="10" fill="#F7F1E3" stroke="#1C1511" stroke-width="3"/><path d="M56 16v38M40 40l16 16 16-16" stroke="#9A2A1E" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 62v16h60V62" stroke="#1C1511" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>1. 点上面的红色按钮</b><p>字体档会存在手机的「下载」（Download）资料夹。</p></div></li>
+ <li><svg viewBox="0 0 112 96"><rect x="1.500" y="1.500" width="109" height="93" rx="10" fill="#F7F1E3" stroke="#1C1511" stroke-width="3"/><rect x="12" y="14" width="88" height="30" rx="7" fill="#fff"/><path d="M20 29h42" stroke="#1C1511" stroke-width="4" stroke-linecap="round"/><rect x="12" y="52" width="88" height="30" rx="7" fill="#9A2A1E"/><path d="M56 58v18M47 67h18" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><div><b>2. 打开能汇入字体的软件</b><p>例如 Picsart：加文字，点「字体」，进入「我的字体」，再点「汇入」。<br>例如 MobiOffice：在设定里选字体所在的资料夹。</p></div></li>
+ <li><svg viewBox="0 0 112 96"><rect x="1.500" y="1.500" width="109" height="93" rx="10" fill="#fff" stroke="#1C1511" stroke-width="3"/><path d="M12 22h30" stroke="#1C1511" stroke-width="5" stroke-linecap="round"/><rect x="9" y="34" width="94" height="26" rx="6" fill="#F3DDAE"/><path d="M18 47h46" stroke="#1C1511" stroke-width="5" stroke-linecap="round"/><path d="M82 46l5 6 9-12" stroke="#9A2A1E" stroke-width="4.500" fill="none"/><path d="M15 73h46M15 84h30" stroke="#D8C8AC" stroke-width="4" stroke-linecap="round"/></svg><div><b>3. 选刚下载的字体档</b><p>档名是 <span class="fn"></span></p></div></li>
+ </ol></section>
+
+<section data-for="pc"><h2>装进电脑</h2><a class="go" id="dlP" download></a>
+ <p><b>Windows：</b>打开下载的档案，点左上角「安装」。</p><p><b>Mac：</b>按两下下载的档案，点「安装」。</p><p>然后重新打开 Word，选「<span class="nm"></span>」。</p></section>
+
+<section><h2>写字成图</h2><p>不用安装。写几个字，做成图片，用 WhatsApp 传出去。繁体字会自动转成简体。</p>
+ <textarea id="tx" maxlength="160" aria-label="要写的字">神爱世人</textarea><p id="tc" class="good" role="status" hidden></p><p id="miss" class="bad" role="status" hidden></p>
+ <div class="g g2" role="group" aria-label="排版"><button type="button" class="b" data-dir="v">竖排</button><button type="button" class="b" data-dir="h">横排</button></div>
+ <img id="pv" alt="你写的字"><p id="pvM" role="status" hidden></p><button type="button" class="go gr" id="snd">传送图片</button></section>
+
+<details><summary>字体里有哪些字</summary><div><p>字体约有 __NUM__ 个简体字，包括和合本圣经的全部用字和日常用字，还有标点、数字和英文字母。繁体字不在字体里；「写字成图」会自动转成简体。</p><p id="ownN"></p><p>数字和大部分标点也是长老写的；英文字母按他的笔画粗细另外画成。</p></div></details>
+<a class="go alt" href="../">回到手书圣经</a>
+<p class="wb-row">更多软件：<a class="wb-link" href="https://woobrothers.my/" translate="no">Woo Brothers · woobrothers.my</a></p>
+</main>
+<!-- share box: Woo Brothers standard, the same parts and order as the sibling apps -->
+<div id="shareDlg" class="sheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden><div class="sheet-card"><button type="button" class="sheet-x" id="shareClose" aria-label="关闭">×</button><h2 id="shareTitle">分享软件</h2><div class="qr-box">__QR__</div><p>用手机相机扫描，即可打开。</p>
+<p class="wb-row">更多软件：<a class="wb-link" href="https://woobrothers.my/" translate="no">Woo Brothers · woobrothers.my</a></p><p id="shareUrl" class="share-url" tabindex="0" translate="no"></p>
+<div class="share-actions"><a id="shareWa" class="btn-wa" href="https://wa.me/" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9.2 9.6c.2 1.9 2.4 4.3 4.6 4.8l1.2-1.2 1.9.9c-.2 1.1-1 1.7-2 1.7-3.4-.3-6.4-3.4-6.7-6.7 0-1 .6-1.8 1.7-2l.9 1.9z" fill="currentColor" stroke="none"/></svg><span>用 WhatsApp 分享</span></a><button type="button" id="shareCopy" class="btn-sec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制连结</span></button><button type="button" id="shareMore" class="btn-sec" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg><span>更多选项</span></button></div><p id="shareStatus" class="share-status" role="status" aria-live="polite"></p></div></div>
+<script>
+(()=>{"use strict";
+const PENS=__PENS__,BASE=new Set("__HAS__"),MORE=new Set("__MORE__"),HAS=new Set([...BASE,...MORE]),URL_="https://stanleywoosweeleong.github.io/IsaacSeeFont/install/",$=i=>document.getElementById(i),all=(q,f)=>document.querySelectorAll(q).forEach(f);
+let S={pen:"isaac",dir:"v",k:0};try{S={...S,...JSON.parse(localStorage.getItem("isaac-see-font")||"{}")}}catch(e){}if(!PENS[S.pen])S.pen="isaac";
+const save=()=>{try{localStorage.setItem("isaac-see-font",JSON.stringify({pen:S.pen,dir:S.dir,k:S.k}))}catch(e){}};
+const ua=navigator.userAgent,isI=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);let os=isI?"ios":/Android/.test(ua)?"and":"pc";
+/* only Safari hands a font profile to iPhone Settings */
+$("saf").hidden=!(isI&&(/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|FBAN|FBAV|Instagram|Line\/|MicroMessenger/.test(ua)||!/Safari\//.test(ua)||navigator.standalone===true));
+__PIC__
+const size=()=>document.documentElement.style.setProperty("--k",[1,1.15,1.3][S.k]||1);
+function setOs(){all("[data-os]",b=>b.setAttribute("aria-pressed",b.dataset.os===os));all("[data-for]",s=>s.hidden=s.dataset.for!==os)}
+function setPen(){const p=PENS[S.pen],mb=n=>"约 "+Math.max(1,Math.round(n/1048576))+" MB";all("[data-pen]",b=>b.setAttribute("aria-pressed",b.dataset.pen===S.pen));all(".nm",e=>e.textContent=p.name);all(".fn",e=>e.textContent=p.file+".ttf");$("inList").textContent=p.name;
+ $("dlI").href="files/"+p.file+".mobileconfig";$("dlI").textContent=`安装手书字体（${mb(p.mc)}）`;for(const i of["dlA","dlP"]){$(i).href="files/"+p.file+".ttf";$(i).textContent=`下载手书字体（${mb(p.ttf)}）`}draw()}
+$("pens").innerHTML=Object.values(PENS).map(p=>`<svg viewBox="0 0 1000 1000" fill="currentColor" aria-hidden="true"><path d="${p.d}"/></svg><p><b>施明思长老</b> Elder Isaac See<br>用钢笔抄写约翰福音，2026 年 12 月 27 日写完。这套字体出自他的手稿。</p>`).join("");
+const got={},load=(n,u)=>got[n]=got[n]||(async()=>{const f=new FontFace(n,`url(${u})`);document.fonts.add(await f.load())})().catch(e=>{delete got[n];throw e});
+/* everyday characters, figures and letters are a second file, fetched only when the text needs them */
+const font=(k,t)=>Promise.all([load("m-"+k,`../fonts/${k}-${PENS[k].ver}.woff2`),[...t].some(c=>/\S/.test(c)&&!BASE.has(c)||c>" "&&c<"\u007f")?load("x-"+k,`more/${k}-${PENS[k].more}.woff2`):0]);
+/* traditional to simplified, character by character */
+const T2S=__T2S__,simp=t=>[...t].map(c=>!HAS.has(c)&&T2S[c]||c).join("");
+let job=0,file=null,pu;
+async function draw(){const me=++job,k=S.pen,raw=$("tx").value.trim().replace(/\s*\n\s*/g,"\n"),bt=$("snd"),say=m=>{$("pvM").textContent=m;$("pvM").hidden=!m};file=null;bt.disabled=true;all("[data-dir]",b=>b.setAttribute("aria-pressed",b.dataset.dir===S.dir));
+ if(!raw){$("pv").hidden=$("miss").hidden=$("tc").hidden=true;return say("")}
+ say(got["m-"+k]?"":"正在载入字体…");const s0=simp(raw),t=S.dir==="v"?s0.replace(/[“”‘’]/g,c=>({"“":"『","”":"』","‘":"「","’":"」"}[c])):s0;
+ $("tc").hidden=s0===raw;$("tc").textContent=s0===raw?"":"已转成简体："+s0.replace(/\n/g," ");
+ const no=[...new Set([...t].filter(c=>/\S/.test(c)&&!HAS.has(c)))];$("miss").hidden=!no.length;$("miss").textContent=no.length?`字体里没有：${no.join("")}。会用手机的字代替。`:"";
+ try{await font(k,t)}catch(e){if(me===job)say("字体载入失败，请检查网络，再打开这一页。");return}if(me!==job)return;
+ const v=S.dir==="v",z=best(t,v);if(!z.ok){$("pv").hidden=true;return say("字太多或行数太多，请写少一些。")}
+ const b=await new Promise(r=>picture(z,k,v).toBlob(r,"image/jpeg",.93));if(me!==job)return;if(!b)return say("图片做不出来，请再试一次。");
+ file=new File([b],"shoushu.jpg",{type:"image/jpeg"});if(pu)URL.revokeObjectURL(pu);pu=URL.createObjectURL(b);$("pv").src=pu;$("pv").hidden=false;say("");bt.disabled=false}
+$("snd").onclick=async()=>{if(!file)return;if(navigator.canShare&&navigator.canShare({files:[file]}))try{await navigator.share({files:[file]});return}catch(e){if(e.name==="AbortError")return}const a=document.createElement("a");a.href=pu;a.download=file.name;document.body.append(a);a.click();a.remove();$("pvM").textContent="图片已下载。也可以长按图片来储存。";$("pvM").hidden=false};
+let tm;$("tx").oninput=()=>{clearTimeout(tm);file=null;$("snd").disabled=true;tm=setTimeout(draw,300)};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-os],[data-pen],[data-dir]");if(!b)return;const d=b.dataset;if(d.os){os=d.os;setOs()}else if(d.pen){S.pen=d.pen;save();setPen()}else{S.dir=d.dir;save();draw()}});
+$("aa").onclick=()=>{S.k=(S.k+1)%3;save();size()};
+/* share box */
+const MSG="施明思手书字体：把施明思长老的手书字体装进手机。免费。",told=(m,e)=>{$("shareStatus").classList.toggle("err",!!e);$("shareStatus").textContent=m},behind=v=>all(".head,main",x=>x.inert=v),shut=()=>{$("shareDlg").hidden=true;behind(false);$("shareBtn").focus()};
+$("shareUrl").textContent=URL_;$("shareWa").href="https://wa.me/?text="+encodeURIComponent(MSG+"\n"+URL_);
+$("shareBtn").onclick=()=>{let n=false;try{n=!!navigator.share&&window.top===window}catch(e){}$("shareMore").hidden=!n;told("");$("shareDlg").hidden=false;behind(true);$("shareClose").focus()};
+$("shareClose").onclick=shut;$("shareDlg").onclick=e=>{if(e.target===e.currentTarget)shut()};document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("shareDlg").hidden)shut()});
+$("shareCopy").onclick=async()=>{try{await navigator.clipboard.writeText(URL_);told("已复制连结")}catch(x){const r=document.createRange();r.selectNodeContents($("shareUrl"));const g=getSelection();g.removeAllRanges();g.addRange(r);let ok=false;try{ok=document.execCommand("copy")}catch(e){}told(ok?"已复制连结":"复制不了，请长按上面的网址。",!ok)}};
+$("shareMore").onclick=()=>navigator.share({title:document.title,text:MSG,url:URL_}).catch(()=>{});
+$("cp").onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(URL_);b.textContent="已复制，请打开 Safari 贴上"}catch(x){b.textContent=URL_}};
+$("ownN").textContent=`其中 ${PENS.isaac.own.toLocaleString("en")} 个字是长老亲笔写的。其余的字用他的笔画和偏旁拼成。`;
+/* a person's own font, wrapped in a profile on the phone itself */
+function names(b){const v=new DataView(b),m=v.getUint32(0);if(m===0x74746366)throw Error("这是字体集（.ttc），请选单一的 .ttf 或 .otf 档。");if(![0x00010000,0x4F54544F,0x74727565].includes(m))throw Error("这不是 .ttf 或 .otf 字体档。");
+ const n=v.getUint16(4);let o=0;for(let i=0;i<n;i++){const p=12+i*16;if(v.getUint32(p)===0x6E616D65)o=v.getUint32(p+8)}if(!o)throw Error("这个字体档没有名称，不能安装。");
+ const c=v.getUint16(o+2),s=o+v.getUint16(o+4),r={};for(let i=0;i<c;i++){const p=o+6+i*12,pl=v.getUint16(p),lg=v.getUint16(p+4),id=v.getUint16(p+6),ln=v.getUint16(p+8),of=s+v.getUint16(p+10);if(![4,6].includes(id)||(pl!==3&&pl!==1))continue;const u=new Uint8Array(b,of,ln);let t="";if(pl===3)for(let j=0;j+1<ln;j+=2)t+=String.fromCharCode(u[j]*256+u[j+1]);else for(const x of u)t+=String.fromCharCode(x);const w=pl===1?0:[0x404,0x804,0xC04].includes(lg)?3:lg===0x409?2:1;if(!r[id]||w>r[id].w)r[id]={w,t}}
+ const ps=(r[6]||{}).t,full=(r[4]||r[6]||{}).t;if(!ps)throw Error("这个字体档没有名称，不能安装。");return{ps,full}}
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])),uuid=()=>([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16)).toUpperCase();
+const b64=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.slice(r.result.indexOf(",")+1));r.onerror=no;r.readAsDataURL(new Blob([b]))});
+function profile(name,ps,data){const id="io.github.stanleywoosweeleong.font."+ps.replace(/[^A-Za-z0-9-]/g,"-");return __TPL__}
+let ou;$("own").onclick=()=>$("ownF").click();$("ownF").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const m=$("ownM"),d=$("ownD");d.hidden=true;m.className="";m.textContent="正在准备…";
+ try{if(f.size>31457280)throw Error("档案太大（超过 30 MB），请选小一点的字体。");const b=await f.arrayBuffer(),n=names(b),x=profile(n.full,n.ps,await b64(b));if(ou)URL.revokeObjectURL(ou);ou=URL.createObjectURL(new Blob([x],{type:"application/x-apple-aspen-config"}));d.href=ou;d.download=n.ps.replace(/[^A-Za-z0-9-]/g,"-")+".mobileconfig";d.textContent=`安装「${n.full}」`;d.hidden=false;m.className="good";m.textContent="准备好了。请只安装你有权使用的字体。"}catch(x){m.className="bad";m.textContent=x.message&&/[\u4e00-\u9fff]/.test(x.message)?x.message:"读不到这个档案，请换一个。"}};
+size();setOs();setPen();if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+})();
+</script>
