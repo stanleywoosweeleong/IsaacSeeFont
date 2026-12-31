@@ -31,7 +31,8 @@ const fonts={};
 function font(k,on){return fonts[k]=fonts[k]||bytes("fonts/"+k+"-"+PENS[k].ver+".woff2",PENS[k].size,on).then(b=>new FontFace("m-"+k,b).load()).then(f=>document.fonts.add(f)).catch(e=>{delete fonts[k];throw e})}
 let textP;
 function text(on){return textP=textP||bytes(TEXT,__TSIZE__,on).then(b=>{const a=new TextDecoder().decode(b).trim().split("\n");if(a.length!==LINES)throw Error("text");B=CHAPS.map(n=>Array.from({length:n},()=>[]));for(const l of a){const[b,c,v,e,t]=l.split("|");B[b-1][c-1].push([+v,+e,t])}}).catch(e=>{textP=null;throw e})}
-function wait(t,p,bad){$("wait").hidden=false;$("V").hidden=$("H").hidden=$("pager").hidden=true;$("waitT").textContent=t;$("waitP").hidden=!!bad;$("waitP").style.setProperty("--p",(p*100|0)+"%");$("retry").hidden=!bad}
+let NEWER=false;/* a newer version is ready: a page that failed to load simply opens it */
+function wait(t,p,bad){$("wait").hidden=false;$("V").hidden=$("H").hidden=$("pager").hidden=true;$("waitT").textContent=t;$("waitP").hidden=!!bad;$("waitP").style.setProperty("--p",(p*100|0)+"%");$("retry").hidden=!bad;if(bad&&NEWER)location.reload()}
 let turn=0;
 /* the page on show stays until the new hand is ready, and a saved one changes at once */
 async function load(){const me=++turn,k=S.pen,on=ready,say=(t,p)=>{if(me!==turn)return;if(on)$("penBtn").textContent=penName(k)+" "+(p*100|0)+"%";else wait(t,p)};
@@ -203,6 +204,6 @@ function words(){document.title=L.app;document.querySelectorAll("[data-t]").forE
 for(const p of Object.values(PENS)){p.set=new Set(p.chars);if(p.fchars)p.fset=new Set(p.fchars)}
 $("retry").onclick=load;addEventListener("hashchange",()=>{if(fromHash()&&ready){put("at",S.at);draw()}});
 look();zoom();dirs();words();load();
-if(LIVE&&"serviceWorker"in navigator){navigator.serviceWorker.addEventListener("message",e=>{if(e.data==="updated")$("toast").hidden=false});navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>{const ask=()=>r.active&&r.active.postMessage("check");ask();document.addEventListener("visibilitychange",()=>document.visibilityState==="visible"&&ask())}).catch(()=>{})}
+if(LIVE&&"serviceWorker"in navigator){navigator.serviceWorker.addEventListener("message",e=>{if(e.data!=="updated")return;NEWER=true;if(!$("retry").hidden)location.reload();else $("toast").hidden=false});navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>{const ask=()=>r.active&&r.active.postMessage("check");ask();document.addEventListener("visibilitychange",()=>document.visibilityState==="visible"&&ask())}).catch(()=>{})}
 $("toast").onclick=()=>location.reload();
 }

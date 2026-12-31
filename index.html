@@ -58,7 +58,7 @@ main{flex:1;display:flex;flex-direction:column;width:100%}main>*{width:100%}#V{p
 #tip{position:fixed;left:10px;right:10px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:29;max-width:520px;margin:0 auto;display:flex;justify-content:space-between;padding:12px 16px;border-radius:11px;background:var(--deep);color:#FBF6EA;font-weight:700;font-size:min(17px,4.3vw);white-space:nowrap;pointer-events:none}
 #tip.one{justify-content:center}#tip.one span:not(.mid){display:none}
 /* the iPhone leaves this one mark at the side of the column: here it is centred either way */
-@font-face{font-family:mark;src:url(data:font/woff2;base64,d09GMgABAAAAAAGoAA0AAAAAA2gAAAFaAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHCoGYAA0CoFsgUoBNgIkAwYLBgAEIAUGByAXJBgIG1kCQJ4FdiybVotJD+uLDyGCau3fntsPRCqApIAdMDtUwI7BRZMF4ZMrH3B5Bamd/xsDSULJ+vS0gCCCLImCWhBBdhC5Hz+/nezg1xu2pJQmIT4/VqBCPwNkc+bNX65m67rd27QpggIApJQHxQynH0Nht7dwnpT7igBAn0CGhCZJoEmRPhQpEhSGe38KABkoQob5WAwoAmR1U07c/NR8/amzHtxo8biz4uYCrntNMGdDz2q/6UHvzdabca5W581Wkbu4rnPDqpFvZ20YWNL8/dy3FR8X/+g5+OHe1StTujuHbn/dW5oNSR23n6dIDSmlrEjJtrFR/HuGk8WXX5WlKc2p9Fy/KcPGNXUXl5ZUdkybBgSCPweMWlM75U9ZSjn8Wtlv3zQ9OMWTOJbNSGuQZCD4Kt/hycgnIVJOPBHIzJeBTBJKJGuiTvz+X0XK1ZsY/xAAIEt5yxHqAQ==) format("woff2");unicode-range:U+FF1B}
+@font-face{font-family:mark;src:url(data:font/woff2;base64,d09GMgABAAAAAAGwAA0AAAAAA2gAAAFiAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHCoGYAA0CoFsgUoBNgIkAwYLBgAEIAUGByAXJBgIG1kCQB6D426LNpT1PwwGrJtKPx7636/dmXmrSdsukqxBJHkULQGvmUTJpAR7OuT//++v7vt3QCe0mSRkN6hNghZsVjPa5j0dpfzTF223/ze0Bz49LSCIIEuioBZEkB1E7sfPbyc7+PWGLSmlSYjPjxUY27EnL1KXj0RPtY9nGg06AKiiYw2T4fExoEtr/c+BWvsGAgDbAonCQgksNNtomqAL7v2BAJCgIXEJ3ALQADkJjO++KbcvYcZxsqPyOCjsLmDbtxQwmAmd0X6jODHvqnfJbK3lrlrkENfpG6XDx1hjn6X8mH0vvKY/Tb2Xo82NgFHvad6b2ZQbdfvXSFCGiBQD+s8+wvyKOCaYS18cDCiRPbsT8PoVRiabxdeFQgACwf+dmoo48M0ppOG36GpP0+41chGjVAQrAEqC4Kt8h4uRT0IUTXwiSJcokJLQV9bEBOLvT0CtTR3FLxAAIItueQBT) format("woff2");unicode-range:U+FF1B}
 /* horizontal */
 #H{max-width:860px;margin:0 auto;padding:18px 18px 24px}
 #H h2{text-align:center;font-size:1.25em;margin-bottom:.4em}
@@ -174,7 +174,8 @@ const fonts={};
 function font(k,on){return fonts[k]=fonts[k]||bytes("fonts/"+k+"-"+PENS[k].ver+".woff2",PENS[k].size,on).then(b=>new FontFace("m-"+k,b).load()).then(f=>document.fonts.add(f)).catch(e=>{delete fonts[k];throw e})}
 let textP;
 function text(on){return textP=textP||bytes(TEXT,3536281,on).then(b=>{const a=new TextDecoder().decode(b).trim().split("\n");if(a.length!==LINES)throw Error("text");B=CHAPS.map(n=>Array.from({length:n},()=>[]));for(const l of a){const[b,c,v,e,t]=l.split("|");B[b-1][c-1].push([+v,+e,t])}}).catch(e=>{textP=null;throw e})}
-function wait(t,p,bad){$("wait").hidden=false;$("V").hidden=$("H").hidden=$("pager").hidden=true;$("waitT").textContent=t;$("waitP").hidden=!!bad;$("waitP").style.setProperty("--p",(p*100|0)+"%");$("retry").hidden=!bad}
+let NEWER=false;/* a newer version is ready: a page that failed to load simply opens it */
+function wait(t,p,bad){$("wait").hidden=false;$("V").hidden=$("H").hidden=$("pager").hidden=true;$("waitT").textContent=t;$("waitP").hidden=!!bad;$("waitP").style.setProperty("--p",(p*100|0)+"%");$("retry").hidden=!bad;if(bad&&NEWER)location.reload()}
 let turn=0;
 /* the page on show stays until the new hand is ready, and a saved one changes at once */
 async function load(){const me=++turn,k=S.pen,on=ready,say=(t,p)=>{if(me!==turn)return;if(on)$("penBtn").textContent=penName(k)+" "+(p*100|0)+"%";else wait(t,p)};
@@ -346,7 +347,7 @@ function words(){document.title=L.app;document.querySelectorAll("[data-t]").forE
 for(const p of Object.values(PENS)){p.set=new Set(p.chars);if(p.fchars)p.fset=new Set(p.fchars)}
 $("retry").onclick=load;addEventListener("hashchange",()=>{if(fromHash()&&ready){put("at",S.at);draw()}});
 look();zoom();dirs();words();load();
-if(LIVE&&"serviceWorker"in navigator){navigator.serviceWorker.addEventListener("message",e=>{if(e.data==="updated")$("toast").hidden=false});navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>{const ask=()=>r.active&&r.active.postMessage("check");ask();document.addEventListener("visibilitychange",()=>document.visibilityState==="visible"&&ask())}).catch(()=>{})}
+if(LIVE&&"serviceWorker"in navigator){navigator.serviceWorker.addEventListener("message",e=>{if(e.data!=="updated")return;NEWER=true;if(!$("retry").hidden)location.reload();else $("toast").hidden=false});navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(r=>{const ask=()=>r.active&&r.active.postMessage("check");ask();document.addEventListener("visibilitychange",()=>document.visibilityState==="visible"&&ask())}).catch(()=>{})}
 $("toast").onclick=()=>location.reload();
 }
 
