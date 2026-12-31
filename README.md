@@ -12,6 +12,7 @@ The whole Chinese Union Version in the handwriting of Elder Isaac See (施明思
 - `src/` template, script and data. `python3 build.py` writes `index.html` (the app) and `preview.html` (the same without the web app links).
 - `fonts/isaac-<number>.woff2`: the characters of the Bible, with upright-page punctuation (`vert`).
 - `text/cuvs-<number>.txt`: `book|chapter|verse|last verse|text`. `[ ]` marks words the translators added.
+- The Gospel of John follows the wording of Elder See's manuscript (尼哥底母, 该撒, 希利尼, 撒玛利亚, 不至灭亡, and six short notes left out). Slips of the pen that break or change the sense, and verse 3:24, are kept as in the standard text. The rest of the Bible is the standard text.
 - `sw.js`: updates itself. No version to bump.
 
 **To correct the font or the text:** give the file a new number. The font number is `ver` in `src/data.json`; the text name is in `src/app.js`. Then build. Files with an old number are never fetched again by a phone that has them.
