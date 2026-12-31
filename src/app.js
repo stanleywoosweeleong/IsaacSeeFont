@@ -48,7 +48,7 @@ function setBm(b,c,v,on){S.bms=S.bms.filter(x=>!(x[0]===b&&x[1]===c&&x[2]===v));
 function chars(t){if(!S.mark)return esc(t);const w=PENS[shown||S.pen],own=w.set,fol=w.fset;return[...t].map(c=>c<"\u4e00"||c>"\u9fff"||own.has(c)?esc(c):`<span class="${fol&&fol.has(c)?"f":"b"}">${c}</span>`).join("")}
 const VQ={"“":"『","”":"』","‘":"「","’":"」"},upq=t=>t.replace(/[“”‘’]/g,c=>VQ[c]);
 const body=t=>(S.dir==="v"?upq(t):t).split(/(\[[^\]]*\])/).map(x=>x[0]==="["?`<span class="s">${chars(x.slice(1,-1))}</span>`:chars(x)).join("");
-function html(b,c){return`<h2>${chars(NAMES.zh[b-1]+(b===19?"第"+num(c)+"篇":"第"+num(c)+"章"))}</h2>`+B[b-1][c-1].map(([v,e,t])=>`<span class="v${isBm(b,c,v)?" bm":""}" data-v="${v}" role="button" tabindex="-1"><i class="n">${e>v?v+"-"+e:v}</i>⁠${/^（有古卷/.test(t)?`<small>${body(t)}</small>`:body(t)}</span>`).join("")}
+function html(b,c){const t=NAMES.zh[b-1]+(b===19?"第"+num(c)+"篇":"第"+num(c)+"章");return`<h2 style="--n:${t.length}">${chars(t)}</h2>`+B[b-1][c-1].map(([v,e,t])=>`<span class="v${isBm(b,c,v)?" bm":""}" data-v="${v}" role="button" tabindex="-1"><i class="n">${e>v?v+"-"+e:v}</i>⁠${/^（有古卷/.test(t)?`<small>${body(t)}</small>`:body(t)}</span>`).join("")}
 function size(){return SIZES[S.size]}
 function draw(end){
  if(!ready)return;const pen=shown||S.pen;const[b,c,v]=S.at,fs=size(),vert=S.dir==="v",lh=Math.round(fs*(vert?1.55:1.62));$("wait").hidden=true;$("V").hidden=!vert;$("H").hidden=vert;$("pager").hidden=false;
@@ -124,10 +124,12 @@ $("verWa").onclick=e=>{const m=$("verCp").dataset.c;if(m.length>600&&navigator.s
 /* a verse as a picture in the master's hand, because a message carries no font */
 const CLOSE="，。、；：！？」』”’）〕·",OPEN="「『“‘（〔",TURN="「」『』（）〔〕－…";
 /* "#16" is a verse number */
-/* in a column a character takes the height it needs: measured from the font itself */
+/* a character takes the height (in a column) or width (in a line) it needs: measured from the font itself */
 let COL=null;const MX=document.createElement("canvas").getContext("2d"),QS={"『":"“","』":"”","「":"‘","」":"’"},HT={"，":.56,"。":.62,"、":.43,"：":.56,"；":.56,"『":.43,"「":.43,"』":.42,"」":.42};
-function tall(c){if(HT[c])return HT[c];if(TURN.includes(c))return"－…".includes(c)?1:.5;const k=COL.k;if(!(c in k)){MX.font=COL.f;const m=MX.measureText(c);k[c]=Math.max(.54,(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)/100+.155)}return k[c]}
-const COLS={},col=(vert,pen)=>{COL=vert?COLS[pen]=COLS[pen]||{f:`100px "m-${pen}","PingFang SC","Noto Serif SC",serif`,k:{}}:null};
+const WD={"，":.42,"。":.46,"、":.36,"：":.45,"；":.45,"“":.46,"‘":.36,"”":.46,"’":.36};
+function tall(c){if(COL.h)return WD[c]||("·－…—".includes(c)?1:need(c,m=>m.actualBoundingBoxLeft+m.actualBoundingBoxRight,.15,.56));if(HT[c])return HT[c];if(TURN.includes(c))return"－…".includes(c)?1:.5;return need(c,m=>m.actualBoundingBoxAscent+m.actualBoundingBoxDescent,.155,.54)}
+function need(c,of,gap,min){const k=COL.k;if(!(c in k)){MX.font=COL.f;k[c]=Math.max(min,of(MX.measureText(c))/100+gap)}return k[c]}
+const COLS={},col=(vert,pen)=>{const i=pen+(vert?"v":"h");COL=COLS[i]=COLS[i]||{h:!vert,f:`100px "m-${pen}","PingFang SC","Noto Serif SC",serif`,k:{}}};
 const adv=c=>COL&&c[0]!=="#"?tall(c):c[0]==="#"?Math.max(.6,.28*c.length-.14):"，。、」』”’）〕「『“‘（〔·".includes(c)?.62:"；：！？".includes(c)?.8:1;
 function rows(t,max){const o=[[]];let n=0;for(const c of t){const a=adv(c);if(n&&(CLOSE.includes(c)?n+a>max+1.3:n+a+(OPEN.includes(c)||c[0]==="#"?1:0)>max)){o.push([]);n=0}o[o.length-1].push([c,n]);n+=a}return o}
 const span=r=>Math.max(...r.map(l=>{const[c,n]=l[l.length-1];return n+adv(c)}));
@@ -135,12 +137,12 @@ function glyph(x,c,X,Y,f,vert){/* X,Y: top left of the cell */
  if(c[0]==="#"){const o=[x.font,x.fillStyle];x.font=`700 ${f*.4}px -apple-system,Arial,sans-serif`;x.fillStyle="#9B2A1F";x.textAlign="center";x.fillText(c.slice(1),X+(vert?f:adv(c)*f)/2,Y+(vert?adv(c)*f/2+.15*f:.6*f));x.textAlign="left";[x.font,x.fillStyle]=o;return}
  const m=x.measureText(c),cx=(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2,cy=(m.actualBoundingBoxDescent-m.actualBoundingBoxAscent)/2,a=adv(c)*f;
  if(vert&&QS[c]){const q=QS[c],o=x.measureText(q),l="』」".includes(c);return x.fillText(q,X+(l?.215:.79)*f-(o.actualBoundingBoxRight-o.actualBoundingBoxLeft)/2,Y+(l?.12:.235)*f-(o.actualBoundingBoxDescent-o.actualBoundingBoxAscent)/2)}
- if(a===f&&!vert)return x.fillText(c,X,Y+.88*f);
+ if(a===f&&!vert&&!COL)return x.fillText(c,X,Y+.88*f);
  if(!vert)return x.fillText(c,X+a/2-cx,Y+.88*f);
  if(TURN.includes(c)){x.save();x.translate(X+f/2,Y+a/2);x.rotate(Math.PI/2);x.fillText(c,-cx,.38*f);x.restore();return}
  x.fillText(c,X+("，。、".includes(c)?.8:.5)*f-cx,Y+("，。、".includes(c)?.14*f:a/2)-cy)}
 const TALL=1500,SMALL=52,MOST=10;
-function fit(t,r,vert,f){const IN=860,rf=Math.max(38,f*.56),rl=vert?span(rows([...r],99)):[...r].length;let L1,H,lh=f*1.5;if(vert){lh=f*1.42;const n=Math.floor((IN-rf*1.8)/lh);let k=4;while((L1=rows(t,k)).length>n)k++;H=Math.max(span(L1)*f,rl*rf,420)}else{L1=rows(t,IN/f-1.3);H=L1.length*lh+rf*1.7}return{f,lh,rf,rl,L1,H,ok:H<=(f>72?1040:TALL)}}
+function fit(t,r,vert,f){const IN=860,rf=Math.max(38,f*.56),rl=span(rows([...r],99));let L1,H,lh=f*1.5;if(vert){lh=f*1.42;const n=Math.floor((IN-rf*1.8)/lh);let k=4;while((L1=rows(t,k)).length>n)k++;H=Math.max(span(L1)*f,rl*rf,420)}else{L1=rows(t,IN/f-1.3);H=L1.length*lh+rf*1.7}return{f,lh,rf,rl,L1,H,ok:H<=(f>72?1040:TALL)}}
 function best(t,r,vert){for(let f=132;;f-=4){const z=fit(t,r,vert,f);if(z.ok||f<=SMALL)return z}}
 const verseName=(b,c,on)=>{const n=on[0][0],e=last(on[on.length-1]);return NAMES.zh[b-1]+num(c)+(b===19?"篇":"章")+num(n)+(e>n?"至"+num(e):"")+"节"};
 /* whole verses, as many to a picture as stay large enough to read */
@@ -150,7 +152,7 @@ function picture(r,{f,lh,rf,rl,L1,H},pen,vert){col(vert,pen);
  const T=110;cv.width=W;cv.height=Math.round(T+H+76+118);x.fillStyle="#FBF6EA";x.fillRect(0,0,W,cv.height);x.strokeStyle="#9B2A1F";x.lineWidth=8;const FH=T+H+76-40;x.strokeRect(40,40,W-80,FH-4);x.lineWidth=2;x.strokeRect(54,54,W-108,FH-32);
  x.textAlign="left";x.textBaseline="alphabetic";x.fillStyle="#1C1512";x.font=fam(f);
  if(vert){const w=(L1.length-1)*lh+f+rf*1.8,R=(W+w)/2;L1.forEach((l,i)=>l.forEach(([c,n])=>glyph(x,c,R-f-i*lh,T+n*f,f,true)));x.fillStyle="#9B2A1F";x.font=fam(rf);rows([...r],99)[0].forEach(([c,n])=>glyph(x,c,R-w,T+H-(rl-n)*rf,rf,true))}
- else{const w=span(L1)*f,X=(W-Math.max(w,rl*rf))/2,E=W-X;L1.forEach((l,i)=>l.forEach(([c,n])=>glyph(x,c,X+n*f,T+i*lh,f,false)));x.fillStyle="#9B2A1F";x.font=fam(rf);[...r].forEach((c,i)=>glyph(x,c,E-(rl-i)*rf,T+H-rf,rf,false))}
+ else{const w=span(L1)*f,X=(W-Math.max(w,rl*rf))/2,E=W-X;L1.forEach((l,i)=>l.forEach(([c,n])=>glyph(x,c,X+n*f,T+i*lh,f,false)));x.fillStyle="#9B2A1F";x.font=fam(rf);rows([...r],99)[0].forEach(([c,n])=>glyph(x,c,E-(rl-n)*rf,T+H-rf,rf,false))}
  x.textAlign="center";x.fillStyle="#1C1512";const sy='"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif';x.font="600 32px "+sy;x.fillText(L.picBy(PENS[pen].zh),W/2,cv.height-74);x.font="500 25px "+sy;x.fillText(URL_.replace(/^https:\/\/|\/$/g,""),W/2,cv.height-34);
  return cv}
 let picF,picU=[],job=0;const say=t=>$("verPic").textContent=t;

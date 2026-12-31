@@ -36,7 +36,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;-webkit-appearance
 main{flex:1;display:flex;flex-direction:column;width:100%}main>*{width:100%}#V{padding:10px;margin:auto 0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .leaf{margin:0 auto;border:3px solid var(--red);padding:5px;background:var(--page)}
 .leaf>div{border:1px solid var(--red);overflow:hidden;position:relative}
-#Vt{position:absolute;top:0;right:0;writing-mode:vertical-rl;background-image:repeating-linear-gradient(to left,transparent 0,transparent calc(var(--lh) - 1px),var(--rule) calc(var(--lh) - 1px),var(--rule) var(--lh));transition:transform .28s ease-out}
+#H{font-feature-settings:"palt";text-align:justify}#H .v:not(:nth-of-type(1)) .n{margin-left:.32em}#H h2{white-space:nowrap}#Vt{position:absolute;top:0;right:0;writing-mode:vertical-rl;background-image:repeating-linear-gradient(to left,transparent 0,transparent calc(var(--lh) - 1px),var(--rule) calc(var(--lh) - 1px),var(--rule) var(--lh));transition:transform .28s ease-out}
 #Vt.drag{transition:none}
 #Vt h2{font-size:1.12em;padding-block-start:0}
 #Vt .n{line-height:0}#Vt .n{text-combine-upright:all;margin-block:0;margin-inline:.12em}
@@ -53,7 +53,7 @@ main{flex:1;display:flex;flex-direction:column;width:100%}main>*{width:100%}#V{p
 @font-face{font-family:mark;src:url(data:font/woff2;base64,__MARK__) format("woff2");unicode-range:U+FF1B}
 /* horizontal */
 #H{max-width:860px;margin:0 auto;padding:18px 18px 24px}
-#H h2{text-align:center;font-size:1.25em;margin-bottom:.4em}
+#H h2{text-align:center;font-size:min(1.25em,calc((min(100vw,860px) - 40px)/var(--n)));margin-bottom:.4em}
 #H .n{vertical-align:.55em;margin:0 .15em}
 #H .v{border-radius:4px}
 .pager{position:sticky;bottom:0;z-index:15;background:var(--bg);border-top:1.5px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px));font-size:17px;font-weight:700}
